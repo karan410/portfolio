@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+:root {
+  --studio-white: #f7f6f2;
+  --studio-paper: #efede8;
+  --stage-dark: #15171b;
+  --ink-espresso: #1e1616;
+  --accent-crimson: #d63a3a;
+  --accent-pink: #f4257b;
+  --accent-peach: #e8b88a;
+  --accent-marigold: #f5bd38;
+  --accent-sage: #8aa082;
+  --accent-imessage: #1d8cf8;
+
+  --font-goofy: 'Bagel Fat One', cursive;
+  --font-melty: 'Modak', cursive;
+  --font-curvy: 'Caprasimo', serif;
+  --font-puff: 'DynaPuff', cursive;
+  --font-scribble: 'Mansalva', cursive;
+  --font-body: 'Fredoka', sans-serif;
+  --font-editorial: 'Cormorant Upright', serif;
+  --font-shrikhand: 'Shrikhand', serif;
+  --font-ad: 'DM Sans', sans-serif;
+
+  --spring-ease: linear(
+    0, 0.016 0.5%, 0.06 1%, 0.226 2%, 1.116 5.4%, 1.375 6.6%, 1.527 7.7%,
+    1.565 8.2%, 1.585 8.8%, 1.581 9.3%, 1.559 9.8%, 1.458 10.9%,
+    0.937 14.3%, 0.784 15.5%, 0.693 16.6%, 0.67 17.1%, 0.657 17.7%,
+    0.671 18.7%, 0.729 19.8%, 1.042 23.3%, 1.13 24.5%, 1.182 25.6%,
+    1.201 26.7%, 1.192 27.7%, 1.156 28.8%, 0.977 32.2%, 0.925 33.4%,
+    0.894 34.5%, 0.882 35.6%, 0.887 36.6%, 0.907 37.7%, 1.045 42.4%,
+    1.069 44.5%, 1.059 46.3%, 0.979 50.9%, 0.96 53.4%, 0.966 55.3%,
+    1.013 59.9%, 1.024 62.3%, 0.986 71.2%, 1.008 79.9%, 0.995 88.9%, 1
+  );
+  --bounce-ease: linear(
+    0, 0.214 14.7%, 0.386 23.7%, 0.598 31.9%, 0.999 44.7%, 0.807 52.6%,
+    0.762 56%, 0.747 59.4%, 0.758 62.4%, 0.793 65.6%, 0.999 77.4%,
+    0.961 81.2%, 0.949 84.8%, 0.956 88%, 0.993 95.5%, 1
+  );
+}
+
+@layer base {
+  html {
+    background-color: var(--studio-white);
+    color: var(--ink-espresso);
+    font-family: var(--font-body);
+    scrollbar-color: var(--accent-crimson) var(--studio-white);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: var(--studio-white);
+    color: var(--ink-espresso);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* about.senbuzy.com Risograph Hatch & Grain Overlay */
+.riso-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(
+      -42deg,
+      rgba(21, 23, 27, 0.045) 0px,
+      rgba(21, 23, 27, 0.045) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(rgba(21, 23, 27, 0.12) 0.7px, transparent 0.7px);
+  background-size: 100% 100%, 14px 14px;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 120;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent-pink), var(--accent-crimson), var(--accent-peach));
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-scroll-bar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .scroll-progress-bar.native-timeline {
+    animation: grow-scroll-bar auto linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Natural gallery print shadow — clean proportions, zero deformed shapes */
+.gallery-print {
+  border-radius: 20px;
+  box-shadow: 0 22px 46px rgba(18, 16, 16, 0.18), 0 4px 12px rgba(18, 16, 16, 0.08);
+  transition: transform 0.38s ease-out, box-shadow 0.38s ease-out;
+  transition-timing-function: var(--bounce-ease);
+}
+
+.gallery-print:hover {
+  transform: translateY(-8px) scale(1.025);
+  box-shadow: 0 30px 56px rgba(18, 16, 16, 0.24), 0 8px 18px rgba(18, 16, 16, 0.12);
+}
+
+/* iMessage Bubble Style inspired by uploaded Ref 2 */
+.imessage-blue {
+  position: relative;
+  background: linear-gradient(180deg, #3ba4ff 0%, #1782f5 100%);
+  color: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 12px 26px rgba(23, 130, 245, 0.25);
+}
+
+.imessage-gray {
+  position: relative;
+  background: #e9e9eb;
+  color: #1e1616;
+  border-radius: 26px;
+  box-shadow: 0 10px 22px rgba(18, 16, 16, 0.08);
+}
+
+/* Glass macOS Dock inspired by uploaded Ref 3 */
+.macos-dock {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 26px;
+  box-shadow: 0 20px 44px rgba(18, 16, 16, 0.14);
+}
+
+/* Selection box with 4 corner handles inspired by uploaded Ref 2 & Karan's WOMAN editorial */
+.designer-selection-box {
+  border: 1.5px solid #2b82f6;
+}
+
+.selection-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 1.5px solid #2b82f6;
+  border-radius: 2px;
+}
+
+.sticker-pop {
+  transition: transform 0.45s ease-out;
+  transition-timing-function: var(--spring-ease);
+}
+
+.sticker-pop:hover {
+  transform: scale(1.1) rotate(3deg);
+}
+
+.soft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  font-family: var(--font-puff);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(21, 23, 27, 0.1);
+  transition: transform 0.3s ease-out, background-color 0.2s ease;
+  transition-timing-function: var(--bounce-ease);
+}
+
+.soft-pill:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.soft-pill:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Goofy, curvy, dramatic display type */
+.heading-goofy {
+  font-family: var(--font-goofy);
+  font-weight: 400;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.heading-melty {
+  font-family: var(--font-melty);
+  font-weight: 400;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.heading-curvy {
+  font-family: var(--font-curvy);
+  font-weight: 400;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.scribble-note {
+  font-family: var(--font-scribble);
+  line-height: 1.15;
+}
+
+.prose-body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.sticker-white-rim {
+  paint-order: stroke fill;
+  -webkit-text-stroke: clamp(4px, 0.65vw, 9px) #ffffff;
+  filter: drop-shadow(0 12px 22px rgba(21, 23, 27, 0.16));
+}
+
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2.5deg); }
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spider-swing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes playhead-move {
+  0% { left: 8%; }
+  50% { left: 88%; }
+  100% { left: 8%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .anim-float {
+    animation: float-bob 3.6s ease-in-out infinite;
+  }
+  body:not(.motion-paused) .anim-float-slow {
+    animation: float-bob 4.8s ease-in-out infinite reverse;
+  }
+  body:not(.motion-paused) .anim-spin {
+    animation: slow-spin 24s linear infinite;
+  }
+  body:not(.motion-paused) .anim-spider {
+    transform-origin: top center;
+    animation: spider-swing 2.8s ease-in-out infinite;
+  }
+  body:not(.motion-paused) .playhead-sweep {
+    animation: playhead-move 3.4s ease-in-out infinite;
+  }
+}
+
+@keyframes ring-draw {
+  from { stroke-dashoffset: 251; }
+  to { stroke-dashoffset: 0; }
+}
+
+.preloader-ring-arc {
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+  animation: ring-draw 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-float-slow,
+  .anim-spin,
+  .anim-spider,
+  .playhead-sweep {
+    animation: none !important;
+  }
+  .gallery-print:hover,
+  .sticker-pop:hover,
+  .soft-pill:hover {
+    transform: none !important;
+  }
+}
